@@ -1,12 +1,17 @@
 ---
 import Section from "../Section.astro";
+import { content, ui, type Lang } from "@/i18n";
 
-import { basics } from "@cv";
-const { summary } = basics;
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { summary } = content[lang].basics;
 ---
 
-<Section title="About">
-	<p>
-		{summary}
-	</p>
+<Section title={ui[lang].about}>
+  <p>
+    {summary}
+  </p>
 </Section>

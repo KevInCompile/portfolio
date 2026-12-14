@@ -1,0 +1,44 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { ui, type Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const locales: { code: Lang; label: string }[] = [
+  { code: "es", label: "ES" },
+  { code: "en", label: "EN" },
+];
+---
+
+<nav aria-label={t.language} class="print:hidden">
+  <ul class="inline-flex items-center rounded-md border border-skin-hue/30 p-0.5">
+    {
+      locales.map(({ code, label }) => {
+        const active = code === lang;
+        return (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(code)}
+              hreflang={code}
+              lang={code}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "inline-flex min-w-[2.25rem] items-center justify-center rounded px-2.5 py-1 text-xs font-semibold transition",
+                active
+                  ? "bg-skin-button-accent text-skin-inverted"
+                  : "text-skin-muted hover:text-skin-base",
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
