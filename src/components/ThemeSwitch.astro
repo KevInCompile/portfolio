@@ -1,7 +1,3 @@
----
-import Theme from "@/icons/themeSwitch.astro";
----
-
 <!-- <div class="no-print inline-flex items-center">
   <div class="flex items-center gap-1">
     <option value="system">System</option>
@@ -40,5 +36,7 @@ import Theme from "@/icons/themeSwitch.astro";
     localStorage.setItem("theme", value);
   }
 
-  updateTheme(theme as string);
+  if (theme === "light" || theme === "dark" || theme === "system") {
+    updateTheme(theme);
+  }
 </script>
